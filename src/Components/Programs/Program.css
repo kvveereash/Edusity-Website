@@ -1,0 +1,83 @@
+.programs {
+    margin: 80px auto;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px; /* optional spacing between items */
+    flex-wrap: wrap; /* makes it responsive */
+}
+
+.program {
+    flex-basis: 31%;  /* each item takes about 1/3rd of row */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.program img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    object-fit: cover; /* prevents distortion */
+}
+
+.program img:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.program {
+    flex-basis: 31%;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative; /* important for caption overlay */
+}
+
+.program img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* Overlay caption */
+.caption {
+    border-radius: 10px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: rgba(0,15,152,0.3); /* semi-transparent blue overlay */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;  /* center content vertically */
+    opacity: 0;               /* hidden by default */
+    transition: opacity 0.3s ease-in-out;
+}
+
+.caption img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+/* Show caption on hover */
+.program:hover .caption {
+    opacity: 1;
+}
+
+/* mediaquerry */
+
+@media (max-width:650px)
+{
+    .program{
+        flex-direction: column;
+    }
+    .program{
+        flex-basis: 100%;
+        margin:30px ;
+    }
+}
